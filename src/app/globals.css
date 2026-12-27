@@ -1,0 +1,308 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.22), transparent 36rem),
+    linear-gradient(180deg, #0a1f44 0%, #04142e 42%, #020b1a 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+* { box-sizing: border-box; }
+button, a, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --background: #020b1a;
+  --foreground: #f8fafc;
+  --card: #0b1e3f;
+  --card-foreground: #f8fafc;
+  --popover: #0b1e3f;
+  --popover-foreground: #f8fafc;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #0e234a;
+  --secondary-foreground: #f8fafc;
+  --muted: #0e234a;
+  --muted-foreground: #94a3b8;
+  --accent: #14e5a5;
+  --accent-foreground: #020b1a;
+  --destructive: #fb923c;
+  --border: rgba(30, 74, 122, 0.72);
+  --input: #1e3a5f;
+  --ring: #14e5a5;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Dark fintech theme overrides */
+.bg-white {
+  background-color: rgba(11, 30, 63, 0.94) !important;
+}
+.bg-slate-50,
+.bg-slate-100 {
+  background-color: #0e234a !important;
+}
+.border-slate-100,
+.border-slate-200 {
+  border-color: rgba(30, 74, 122, 0.72) !important;
+}
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(30, 74, 122, 0.48) !important;
+}
+.text-slate-400,
+.text-slate-500,
+.text-slate-600 {
+  color: #94a3b8 !important;
+}
+.text-slate-300 {
+  color: #cbd5e1 !important;
+}
+.text-\[\#132238\] {
+  color: #f8fafc !important;
+}
+input,
+textarea,
+select {
+  background-color: #0b1e3f;
+  color: #f8fafc;
+  border-color: #1e3a5f;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+.admin-theme {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% -12%, rgba(20, 229, 165, 0.1), transparent 32rem),
+    radial-gradient(ellipse at 8% 18%, rgba(37, 99, 235, 0.11), transparent 30rem),
+    linear-gradient(180deg, #04142e 0%, #020b1a 72%);
+}
+
+.admin-theme main > div > div:first-child {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(30, 74, 122, 0.62);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(20, 229, 165, 0.11), transparent 18rem),
+    linear-gradient(120deg, rgba(14, 35, 74, 0.92), rgba(11, 30, 63, 0.82));
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
+}
+
+.admin-theme main > div > div:first-child h1 {
+  color: #f8fafc;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  letter-spacing: -0.035em;
+}
+
+.admin-theme main > div > div:first-child p:first-child {
+  color: #14e5a5;
+}
+
+.admin-theme main section[class*="border"] {
+  border-color: rgba(30, 74, 122, 0.62);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.admin-theme [class~="text-[#ea1831]"] {
+  color: #14e5a5 !important;
+}
+
+.admin-theme [class~="bg-[#ea1831]"] {
+  background-color: #14e5a5 !important;
+  color: #020b1a !important;
+}
+
+.admin-theme [class~="bg-[#132238]"] {
+  background-color: #14e5a5 !important;
+  color: #020b1a !important;
+}
+
+.admin-theme .bg-emerald-50 {
+  background-color: rgba(20, 229, 165, 0.12) !important;
+}
+
+.admin-theme .text-emerald-700 {
+  color: #65edc4 !important;
+}
+
+.admin-theme .text-emerald-600 {
+  color: #65edc4 !important;
+}
+
+.admin-theme .bg-amber-50 {
+  background-color: rgba(251, 191, 36, 0.12) !important;
+}
+
+.admin-theme .text-amber-600,
+.admin-theme .text-amber-700 {
+  color: #fcd773 !important;
+}
+
+.admin-theme .bg-violet-50 {
+  background-color: rgba(167, 139, 250, 0.12) !important;
+}
+
+.admin-theme .text-violet-600 {
+  color: #c4b5fd !important;
+}
+
+.admin-theme .bg-indigo-50 {
+  background-color: rgba(129, 140, 248, 0.12) !important;
+}
+
+.admin-theme .text-indigo-600 {
+  color: #a5b4fc !important;
+}
+
+.admin-theme .text-sky-600 {
+  color: #93c5fd !important;
+}
+
+.admin-theme .bg-red-50 {
+  background-color: rgba(248, 113, 113, 0.11) !important;
+}
+
+.admin-theme .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+.admin-theme .bg-sky-50 {
+  background-color: rgba(96, 165, 250, 0.12) !important;
+}
+
+.admin-theme .text-sky-700 {
+  color: #93c5fd !important;
+}
+
+.admin-theme tbody tr {
+  border-color: rgba(30, 74, 122, 0.42);
+}
+
+.admin-theme tbody tr:hover {
+  background-color: rgba(20, 229, 165, 0.035);
+}
+
+.admin-theme :is(input, textarea, select):focus-visible {
+  border-color: rgba(20, 229, 165, 0.7);
+  box-shadow: 0 0 0 3px rgba(20, 229, 165, 0.13);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .admin-theme main > div > div:first-child {
+    border-radius: 1.25rem;
+    padding: 1.1rem 1.15rem;
+  }
+}
